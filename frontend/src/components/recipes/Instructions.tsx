@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-
 interface Instruction {
   id: number;
   order: number;
