@@ -4,6 +4,8 @@ import RecipeBasicInfo from "../../components/recipes/addRecipe/RecipeBasicInfo"
 import RecipeIngredients from "../../components/recipes/addRecipe/RecipeIngredients";
 import RecipeInstructions from "../../components/recipes/addRecipe/RecipeInstructions";
 import { api } from "../../components/api/client";
+import { Link } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 
 interface Ingredient {
   name: string;
@@ -87,6 +89,7 @@ const AddRecipe = () => {
 
       await api("/recipes", {
         method: "POST",
+        headers: {},
         body: JSON.stringify(recipeData),
       });
     } catch (error) {
@@ -98,6 +101,13 @@ const AddRecipe = () => {
 
   return (
     <main className="min-h-screen bg-gray-50 px-4 py-10">
+      <Link
+        to="/"
+        className="sticky top-5 left-5 bg-white px-4 py-2 rounded-lg flex gap-2 w-25"
+      >
+        <ArrowLeft size={18} />
+        Back
+      </Link>
       <div className="mx-auto max-w-4xl">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900">Add New Recipe</h1>
@@ -125,17 +135,17 @@ const AddRecipe = () => {
           <RecipeInstructions steps={steps} setSteps={setSteps} />
 
           <div className="flex justify-end gap-3 border-t pt-6">
-            <button
-              type="button"
-              className="rounded-lg border px-6 py-3 font-medium hover:bg-gray-50"
+            <Link
+              to={"/"}
+              className="rounded-lg border px-6 py-3 font-medium hover:bg-gray-50 cursor-pointer"
             >
               Cancel
-            </button>
+            </Link>
 
             <button
               type="submit"
               disabled={loading}
-              className="rounded-lg bg-green-600 px-6 py-3 font-medium text-white hover:bg-green-700 disabled:opacity-60"
+              className="rounded-lg bg-green-600 px-6 py-3 font-medium text-white hover:bg-green-700 disabled:opacity-60 cursor-pointer"
             >
               {loading ? "Creating..." : "Create Recipe"}
             </button>
